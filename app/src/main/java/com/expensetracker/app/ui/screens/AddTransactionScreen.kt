@@ -366,6 +366,7 @@ fun AddCategoryDialog(
         }
     )
 }
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CategoryItem(
     category: String,

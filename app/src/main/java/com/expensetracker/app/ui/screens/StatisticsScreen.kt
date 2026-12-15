@@ -22,6 +22,7 @@ import com.expensetracker.app.ui.theme.CategoryColors
 import com.expensetracker.app.ui.theme.ExpenseRed
 import com.expensetracker.app.ui.theme.IncomeGreen
 import com.expensetracker.app.ui.utils.CategoryData
+import com.expensetracker.app.ui.utils.pakistaniRupeeFormat
 import java.text.NumberFormat
 import java.util.*
 
@@ -34,7 +35,7 @@ fun StatisticsScreen(
     modifier: Modifier = Modifier
 ) {
     var selectedTab by remember { mutableStateOf(0) }
-    val currencyFormat = NumberFormat.getCurrencyInstance(Locale.US)
+    val currencyFormat = pakistaniRupeeFormat()
 
     Column(
         modifier = modifier

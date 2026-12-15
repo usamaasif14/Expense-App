@@ -108,6 +108,7 @@ fun NavigationGraph(
     val totalIncome by viewModel.totalIncome.collectAsState()
     val totalExpense by viewModel.totalExpense.collectAsState()
     val customCategories by viewModel.allCategories.collectAsState()
+    val selectedTransaction by viewModel.selectedTransaction.collectAsState()
     
     val incomeCategoryTotals by viewModel.getCategoryTotals(
         com.expensetracker.app.data.model.TransactionType.INCOME
@@ -129,10 +130,12 @@ fun NavigationGraph(
                 totalExpense = totalExpense,
                 recentTransactions = allTransactions,
                 onAddTransaction = {
+                    viewModel.selectTransaction(null)
                     navController.navigate(NavigationItem.AddTransaction.route)
                 },
                 onTransactionClick = { transaction ->
                     viewModel.selectTransaction(transaction)
+                    navController.navigate(NavigationItem.AddTransaction.route)
                 }
             )
         }
@@ -142,6 +145,7 @@ fun NavigationGraph(
                 transactions = allTransactions,
                 onTransactionClick = { transaction ->
                     viewModel.selectTransaction(transaction)
+                    navController.navigate(NavigationItem.AddTransaction.route)
                 },
                 onDeleteTransaction = { transaction ->
                     viewModel.deleteTransaction(transaction)
@@ -170,11 +174,18 @@ fun NavigationGraph(
         composable(NavigationItem.AddTransaction.route) {
             AddTransactionScreen(
                 customCategories = customCategories,
+                initialTransaction = selectedTransaction,
                 onSave = { transaction ->
-                    viewModel.insertTransaction(transaction)
+                    if (transaction.id == 0L) {
+                        viewModel.insertTransaction(transaction)
+                    } else {
+                        viewModel.updateTransaction(transaction)
+                    }
+                    viewModel.selectTransaction(null)
                     navController.popBackStack()
                 },
                 onCancel = {
+                    viewModel.selectTransaction(null)
                     navController.popBackStack()
                 },
                 onAddCategory = { category ->

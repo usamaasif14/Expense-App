@@ -23,6 +23,7 @@ import com.expensetracker.app.data.model.TransactionType
 import com.expensetracker.app.ui.theme.ExpenseRed
 import com.expensetracker.app.ui.theme.IncomeGreen
 import com.expensetracker.app.ui.utils.CategoryData
+import com.expensetracker.app.ui.utils.pakistaniRupeeFormat
 import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.*
@@ -38,7 +39,7 @@ fun HomeScreen(
     onTransactionClick: (Transaction) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val currencyFormat = NumberFormat.getCurrencyInstance(Locale.US)
+    val currencyFormat = pakistaniRupeeFormat()
     
     Scaffold(
         floatingActionButton = {
@@ -223,7 +224,7 @@ fun TransactionItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val currencyFormat = NumberFormat.getCurrencyInstance(Locale.US)
+    val currencyFormat = pakistaniRupeeFormat()
     val dateFormat = SimpleDateFormat("MMM dd, yyyy", Locale.getDefault())
     
     Card(

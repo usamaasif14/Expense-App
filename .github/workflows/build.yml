@@ -28,12 +28,17 @@ jobs:
         run: yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
       - name: Build debug APK
-        run: gradle assembleDebug --stacktrace
+        run: gradle assembleDebug --stacktrace 2>&1 | tee build_output.txt; exit ${PIPESTATUS[0]}
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build_output.txt
 
       - name: Find and copy APK
-        run: |
-          find . -name "*.apk" -not -path "*/test*"
-          cp $(find . -name "*.apk" -not -path "*/test*" | head -1) ExpenseTracker.apk
+        run: cp $(find . -name "*.apk" -not -path "*/test*" | head -1) ExpenseTracker.apk
 
       - name: Upload APK as artifact
         uses: actions/upload-artifact@v4

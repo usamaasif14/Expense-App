@@ -26,13 +26,17 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | $ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-      - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+      - name: Build debug APK (with full output)
+        run: ./gradlew assembleDebug --stacktrace 2>&1 | tee build_output.txt; exit ${PIPESTATUS[0]}
+
+      - name: Show build errors if failed
+        if: failure()
+        run: |
+          echo "=== LAST 150 LINES OF BUILD OUTPUT ==="
+          tail -150 build_output.txt || echo "No build output file found"
 
       - name: Find and copy APK
-        run: |
-          find . -name "*.apk" -type f
-          cp $(find . -name "*.apk" -type f | head -1) ExpenseTracker.apk
+        run: cp $(find . -name "*.apk" -not -path "*/test*" | head -1) ExpenseTracker.apk
 
       - name: Upload APK as artifact
         uses: actions/upload-artifact@v4
@@ -52,17 +56,7 @@ jobs:
             1. Download **ExpenseTracker.apk** below
             2. Open the file on your Android phone
             3. Tap **Install** (enable "Unknown Sources" if asked)
-            4. Open the app and start tracking!
-
-            ### Requirements
-            - Android 7.0 or higher
-            - Works fully offline
-
-            ### Features
-            - Track income & expenses
-            - Custom categories with icons
-            - Statistics & analytics
-            - Material Design 3 UI
+            4. Open and start tracking!
           files: ExpenseTracker.apk
           draft: false
           prerelease: false

@@ -291,28 +291,7 @@ fun AddCategoryDialog(
     var categoryName by remember { mutableStateOf("") }
     var selectedIcon by remember { mutableStateOf("Category") }
 
-    val availableIcons = listOf(
-        "Category" to Icons.Default.Category,
-        "Restaurant" to Icons.Default.Restaurant,
-        "Shopping" to Icons.Default.ShoppingCart,
-        "Car" to Icons.Default.DirectionsCar,
-        "Movie" to Icons.Default.Movie,
-        "Receipt" to Icons.Default.Receipt,
-        "Hospital" to Icons.Default.LocalHospital,
-        "School" to Icons.Default.School,
-        "Flight" to Icons.Default.Flight,
-        "Face" to Icons.Default.Face,
-        "Work" to Icons.Default.Work,
-        "Business" to Icons.Default.Business,
-        "TrendingUp" to Icons.Default.TrendingUp,
-        "Laptop" to Icons.Default.Laptop,
-        "Gift" to Icons.Default.CardGiftcard,
-        "Home" to Icons.Default.Home,
-        "Phone" to Icons.Default.Phone,
-        "Sports" to Icons.Default.SportsBaseball,
-        "Pets" to Icons.Default.Pets,
-        "Build" to Icons.Default.Build
-    )
+    val availableIcons = CategoryData.iconOptions
 
     AlertDialog(
         onDismissRequest = onDismiss,

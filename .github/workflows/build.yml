@@ -29,21 +29,16 @@ jobs:
       - name: Build debug APK
         run: ./gradlew assembleDebug --stacktrace
 
-      - name: Find and rename APK
+      - name: Find and copy APK
         run: |
-          echo "Looking for APK files:"
           find . -name "*.apk" -type f
-          APK_PATH=$(find . -name "*.apk" -type f | head -1)
-          echo "Found: $APK_PATH"
-          mkdir -p release
-          cp "$APK_PATH" release/ExpenseTracker.apk
-          echo "Copied to release/ExpenseTracker.apk"
+          cp $(find . -name "*.apk" -type f | head -1) ExpenseTracker.apk
 
       - name: Upload APK as artifact
         uses: actions/upload-artifact@v4
         with:
           name: ExpenseTracker-APK
-          path: release/ExpenseTracker.apk
+          path: ExpenseTracker.apk
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
@@ -53,22 +48,22 @@ jobs:
           body: |
             ## 📱 Expense Tracker App
 
-            ### ⬇️ Install on Android
+            ### ⬇️ How to Install
             1. Download **ExpenseTracker.apk** below
             2. Open the file on your Android phone
-            3. If prompted, enable **Install from Unknown Sources**
-            4. Tap Install → Open
+            3. Tap **Install** (enable "Unknown Sources" if asked)
+            4. Open the app and start tracking!
 
             ### Requirements
             - Android 7.0 or higher
-            - Works fully offline — no internet needed
+            - Works fully offline
 
             ### Features
             - Track income & expenses
             - Custom categories with icons
             - Statistics & analytics
             - Material Design 3 UI
-          files: release/ExpenseTracker.apk
+          files: ExpenseTracker.apk
           draft: false
           prerelease: false
         env:

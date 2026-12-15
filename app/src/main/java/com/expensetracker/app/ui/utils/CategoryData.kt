@@ -1,8 +1,7 @@
-package com.expensetracker.app.ui.utils
+﻿package com.expensetracker.app.ui.utils
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.filled.SportsBaseball
 import androidx.compose.ui.graphics.vector.ImageVector
 
 data class Category(
@@ -35,11 +34,11 @@ object CategoryData {
 
     fun getIconForCategory(categoryName: String): ImageVector {
         val allCategories = expenseCategories + incomeCategories
-        return allCategories.find { it.name == categoryName }?.icon 
+        return allCategories.find { it.name == categoryName }?.icon
             ?: getIconByName(categoryName)
     }
 
-    private fun getIconByName(iconName: String): ImageVector {
+    fun getIconByName(iconName: String): ImageVector {
         return when (iconName) {
             "Restaurant" -> Icons.Default.Restaurant
             "Shopping" -> Icons.Default.ShoppingCart
@@ -57,8 +56,8 @@ object CategoryData {
             "Gift" -> Icons.Default.CardGiftcard
             "Home" -> Icons.Default.Home
             "Phone" -> Icons.Default.Phone
-            "Sports" -> Icons.Default.SportsBaseball
-            "Pets" -> Icons.Default.Pets
+            "Sports" -> Icons.Default.Star
+            "Pets" -> Icons.Default.Favorite
             "Build" -> Icons.Default.Build
             else -> Icons.Default.Category
         }
